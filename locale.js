@@ -6,7 +6,7 @@ const set=(n,v,age=15552000)=>{document.cookie=n+"="+v+"; Path=/; Max-Age="+age+
 const read=(type,key)=>{try{return window[type].getItem(key)}catch{return null}};
 const write=(type,key,value)=>{try{window[type].setItem(key,value)}catch{}};
 const params=new URLSearchParams(location.search);
-const target=v=>{const p=new URLSearchParams(location.search);p.set("lang",v);return "/"+(v==="en"?"en.html":"")+"?"+p.toString()+location.hash};
+const target=v=>{const p=new URLSearchParams(location.search);p.set("lang",v);const base=document.body.dataset.route||"home";const path=base==="home"?(v==="en"?"en.html":""):(base+(v==="en"?"-en":"")+".html");return "/"+path+"?"+p.toString()+location.hash};
 const consentKey="cps_consent_v2";
 for(const k of ["cps_lang","cps_cookie_choice"])if(cookie(k)!==undefined)set(k,"",0);
 const language=document.getElementById("language-menu");
