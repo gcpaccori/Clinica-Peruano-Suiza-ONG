@@ -34,7 +34,9 @@ document.querySelectorAll('[name="donate-currency"]').forEach(b=>b.addEventListe
 $("amount").addEventListener("input",refresh);$("kind").addEventListener("change",refresh);
 document.querySelectorAll("[data-kind]").forEach(a=>a.addEventListener("click",()=>{$("kind").value=a.dataset.kind;refresh()}));
 $("planner").addEventListener("submit",e=>{e.preventDefault();const n=current();if(!Number.isFinite(n)||n<1||n>1000000)return;$("result").textContent=tr("Aporte seleccionado: ","Selected contribution: ")+fmt(n)+" · "+$("kind").selectedOptions[0].textContent+"\n"+tr("Demostración finalizada. No se ha realizado ningún cobro.","Demo complete. No payment was collected.")});
-pick("10");const requested=new URLSearchParams(location.search).get("fund");if(requested&&[...$("kind").options].some(o=>o.value===requested)){$("kind").value=requested;refresh();}
+const params=new URLSearchParams(location.search);const requestedCurrency=params.get("currency");if(["USD","PEN"].includes(requestedCurrency)){const radio=[...document.querySelectorAll('[name="donate-currency"]')].find(x=>x.value===requestedCurrency);if(radio){radio.checked=true;currency=requestedCurrency;document.querySelectorAll("[data-amount]").forEach(el=>{if(el.dataset.amount!=="custom")el.textContent=fmt(Number(el.dataset.amount));});}}
+const raw=params.get("amount"),requestedAmount=Number(raw);if(raw!==null&&Number.isFinite(requestedAmount)&&requestedAmount>=1&&requestedAmount<=1000000){const preset=[...document.querySelectorAll("[data-amount]")].find(b=>b.dataset.amount===String(requestedAmount));if(preset)pick(preset.dataset.amount);else{$("amount").value=String(requestedAmount);pick("custom");}}else pick("10");
+const requested=params.get("fund");if(requested&&[...$("kind").options].some(o=>o.value===requested)){$("kind").value=requested;refresh();}
 }
 const cfg=window.ONG_DONATIONS||{demo:true,accounts:[]};
 const accounts=(cfg.accounts||[]).filter(a=>a.verified===true&&cfg.beneficiary&&a.beneficiary===cfg.beneficiary&&a.bank&&a.account&&a.cci&&/^(USD|PEN)$/.test(a.currency));
