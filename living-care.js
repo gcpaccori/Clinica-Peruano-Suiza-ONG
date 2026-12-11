@@ -7,14 +7,14 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){closeMenu();menu.focus()}});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const el=$(a.hash.slice(1));if(el&&el.tagName==="DETAILS")el.open=true}));
 const fundButtons=[...document.querySelectorAll("[data-fund]")],fundPanels=[...document.querySelectorAll("[data-fund-key]")];
-function syncFund(){const key=$("kind").value;const p=fundPanels.find(x=>x.dataset.fundKey===key);if(!p)return;const title=$("fund-preview-title"),copy=$("fund-preview-copy");if(title)title.textContent=p.querySelector("h3").textContent;if(copy)copy.textContent=p.querySelector("p").textContent;}
+function syncFund(){const key=$("kind")?.value;const p=fundPanels.find(x=>x.dataset.fundKey===key);if(!p)return;const title=$("fund-preview-title"),copy=$("fund-preview-copy");if(title)title.textContent=p.querySelector("h3").textContent;if(copy)copy.textContent=p.querySelector("p").textContent;}
 const prefersReduced=matchMedia("(prefers-reduced-motion: reduce)");
 const canMove=()=>!prefersReduced.matches&&!document.body.classList.contains("motion-paused");
 const fundStage=document.querySelector(".fund-panels");
 let stageAnimation;
 fundButtons.forEach((b,i)=>b.addEventListener("click",()=>{
  if(b.getAttribute("aria-pressed")==="true")return;
- const before=fundStage.getBoundingClientRect().height;
+ const before=fundStage?.getBoundingClientRect().height||0;
  if(stageAnimation)stageAnimation.cancel();
  fundButtons.forEach((x,j)=>x.setAttribute("aria-pressed",String(i===j)));
  fundPanels.forEach((p,j)=>{p.classList.remove("motion-enter");p.hidden=i!==j;});
@@ -23,6 +23,7 @@ fundButtons.forEach((b,i)=>b.addEventListener("click",()=>{
  if(typeof fundStage.animate==="function"&&Math.abs(after-before)>2){stageAnimation=fundStage.animate([{height:before+"px"},{height:after+"px"}],{duration:540,easing:"cubic-bezier(.22,1,.36,1)"});stageAnimation.onfinish=()=>{stageAnimation=null};}
  }
 }));
+if($("planner")){
 let amount=10,currency="USD",custom=false;
 const fmt=n=>new Intl.NumberFormat(currency==="USD"?"en-US":"es-PE",{style:"currency",currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
 const current=()=>custom?Number($("amount").value):amount;
@@ -33,10 +34,11 @@ document.querySelectorAll('[name="donate-currency"]').forEach(b=>b.addEventListe
 $("amount").addEventListener("input",refresh);$("kind").addEventListener("change",refresh);
 document.querySelectorAll("[data-kind]").forEach(a=>a.addEventListener("click",()=>{$("kind").value=a.dataset.kind;refresh()}));
 $("planner").addEventListener("submit",e=>{e.preventDefault();const n=current();if(!Number.isFinite(n)||n<1||n>1000000)return;$("result").textContent=tr("Aporte seleccionado: ","Selected contribution: ")+fmt(n)+" · "+$("kind").selectedOptions[0].textContent+"\n"+tr("Demostración finalizada. No se ha realizado ningún cobro.","Demo complete. No payment was collected.")});
-pick("10");
+pick("10");const requested=new URLSearchParams(location.search).get("fund");if(requested&&[...$("kind").options].some(o=>o.value===requested)){$("kind").value=requested;refresh();}
+}
 const cfg=window.ONG_DONATIONS||{demo:true,accounts:[]};
 const accounts=(cfg.accounts||[]).filter(a=>a.verified===true&&cfg.beneficiary&&a.beneficiary===cfg.beneficiary&&a.bank&&a.account&&a.cci&&/^(USD|PEN)$/.test(a.currency));
-if(!cfg.demo&&accounts.length){const root=$("bankAccounts");root.replaceChildren();for(const a of accounts){const article=document.createElement("article");const title=document.createElement("h3");title.textContent=a.currency==="USD"?tr("Cuenta en dólares","US dollar account"):tr("Cuenta en soles","Peruvian sol account");article.append(title);const dl=document.createElement("dl");for(const [k,v] of [[tr("Banco","Bank"),a.bank],[tr("Titular","Beneficiary"),a.beneficiary],[tr("Cuenta","Account"),a.account],["CCI",a.cci],["SWIFT",a.swift]]){if(!v)continue;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;if(v===a.account||v===a.cci){const b=document.createElement("button");b.type="button";b.textContent=tr("Copiar","Copy");b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v);b.textContent=tr("Copiado","Copied")}catch{b.textContent=tr("Selecciona para copiar","Select to copy")}});dd.append(" ",b)}dl.append(dt,dd)}article.append(dl);root.append(article)}}
+if(!cfg.demo&&accounts.length&&$("bankAccounts")){const root=$("bankAccounts");root.replaceChildren();for(const a of accounts){const article=document.createElement("article");const title=document.createElement("h3");title.textContent=a.currency==="USD"?tr("Cuenta en dólares","US dollar account"):tr("Cuenta en soles","Peruvian sol account");article.append(title);const dl=document.createElement("dl");for(const [k,v] of [[tr("Banco","Bank"),a.bank],[tr("Titular","Beneficiary"),a.beneficiary],[tr("Cuenta","Account"),a.account],["CCI",a.cci],["SWIFT",a.swift]]){if(!v)continue;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;if(v===a.account||v===a.cci){const b=document.createElement("button");b.type="button";b.textContent=tr("Copiar","Copy");b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v);b.textContent=tr("Copiado","Copied")}catch{b.textContent=tr("Selecciona para copiar","Select to copy")}});dd.append(" ",b)}dl.append(dt,dd)}article.append(dl);root.append(article)}}
 document.querySelectorAll("img").forEach(img=>{const fail=()=>{const f=img.closest("figure");if(f)f.hidden=true};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail()});
 /* Motion enhancement: no scroll interception, no external libraries, no hidden content without JS. */
 const hero=document.querySelector(".hero"),photo=document.querySelector(".hero-image img");
