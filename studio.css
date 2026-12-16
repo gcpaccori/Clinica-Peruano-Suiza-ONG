@@ -12,7 +12,8 @@ body.portal-page header{background:#fff;position:relative;top:auto;z-index:40;bo
 .portal-page .head #nav a:after{display:none}
 .portal-page .head #nav a[aria-current=page]{color:var(--sea);text-decoration:underline;text-underline-offset:7px}
 .head .support,.discover{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:16px;line-height:1.2;font-weight:700;text-decoration:none;border-radius:99px;padding:14px 23px;transition:background .2s,transform .25s}
-.head .support{background:var(--hot);color:white}
+.head .support{background:#d71c39;color:white;padding:16px 29px;font-size:17px;box-shadow:0 5px 14px #a608201c}
+.head .support svg{fill:currentColor;stroke-width:1.4}
 .head .support:hover,.discover:hover{transform:translateY(-3px)}
 .head .support:hover{background:#ae1730}
 .head .menu i{display:block;width:23px;height:2px;background:currentColor;margin:5px auto;transition:transform .25s}
@@ -20,31 +21,27 @@ body.portal-page header{background:#fff;position:relative;top:auto;z-index:40;bo
 .head .menu[aria-expanded=true] i+i{transform:translateY(-3.5px) rotate(-45deg)}
 .portal-page .head .header-actions{gap:22px}
 html{scroll-padding-top:24px}
-.portal-page[data-route=home] header,.cover{background:var(--sea);color:white}
-.portal-page[data-route=home] header :is(.brand,.menu,.language-menu summary,#nav a){color:white!important}
-.portal-page[data-route=home] header .support{color:var(--deep);background:white}
-.portal-page[data-route=home] header .support svg{color:var(--hot);fill:var(--hot)}
-.cover{overflow:clip;position:relative;isolation:isolate}
-.cover-inner{min-height:clamp(595px,calc(91svh - 86px),950px);display:flex;align-items:center;padding:64px 5vw 146px;position:relative;max-width:2000px;margin:auto}
-.manifest{width:48%;position:relative;z-index:2}
-.cover .manifest h1{font-size:clamp(75px,8.75vw,174px);font-weight:710;line-height:.91;letter-spacing:-.079em;color:white;margin:0}
-html[lang=en] .manifest h1{font-size:clamp(65px,7.2vw,145px)}
+.cover{color:white;background:linear-gradient(130deg,#113fac,#052b80 65%);overflow:clip;position:relative;isolation:isolate}
+.cover-inner{min-height:clamp(550px,min(48vw,calc(93svh - 86px)),960px);display:flex;align-items:center;padding:86px 5vw 100px;position:relative;max-width:2000px;margin:auto}
+.manifest{width:38%;position:relative;z-index:2}
+.cover .manifest h1{font-size:clamp(54px,7.18vw,142px);font-weight:710;line-height:.91;letter-spacing:-.079em;color:white;margin:0}
+html[lang=en] .manifest h1{font-size:clamp(45px,5.92vw,118px)}
 .manifest span{color:var(--ice)}
-.cover .manifest p{font-size:clamp(18px,1.45vw,25px);letter-spacing:-.018em;line-height:1.43;font-weight:430;max-width:min(23em,92%);color:white;margin:30px 0}
+.cover .manifest p{font-size:clamp(18px,1.45vw,25px);letter-spacing:-.018em;line-height:1.43;font-weight:430;max-width:min(22em,97%);color:white;margin:30px 0}
 .manifest .discover{color:white;border:1.5px solid #ffffffa8;gap:24px;padding:15px 22px}
 .discover svg{transform:rotate(90deg);width:20px}
 .manifest .discover:hover{background:white;color:var(--sea)}
-.cover .gallery{position:absolute;inset:0 0 0 50%;overflow:hidden;border-radius:44% 0 0 0 / 49% 0 0 0;background:#153f9c;transform-origin:right bottom;transform:scale(var(--grow,1))}
+.cover .gallery{position:absolute;inset:0 0 0 41%;overflow:hidden;border-radius:clamp(75px,11vw,220px) 0 0 0;background:#153f9c;transform-origin:right bottom;transform:scale(var(--grow,1))}
 .gallery .frame{position:absolute;inset:0;margin:0;visibility:visible;transition:opacity .68s,visibility .68s}
 .gallery .frame[aria-hidden=true]{visibility:hidden;opacity:0;pointer-events:none}
 .gallery .frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:65% 45%;transform:translateY(var(--drift,0)) scale(1.01);transition:scale 1.1s}
 .gallery .frame[aria-hidden=true] img{scale:1.06}
-.gallery .frame:after{content:"";position:absolute;inset:auto 0 0;height:17%;background:linear-gradient(transparent,#061638ab);pointer-events:none}
+.gallery .frame:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#031534b8);pointer-events:none}
 .gallery .frame figcaption{position:absolute;bottom:17px;right:5vw;z-index:1;color:white;font-size:12px;text-shadow:0 1px 5px #000}
 .frame a{text-underline-offset:3px}
-.cover .rays{position:absolute;left:53%;width:clamp(92px,9vw,158px);top:9%;color:#ff715f;transform:translateX(-38%) rotate(var(--turn,0deg));pointer-events:none}
-.switcher{display:flex;align-items:center;gap:11px;position:absolute;bottom:6%;left:5vw;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}
-.switcher button{display:grid;place-items:center;border:1px solid #ffffff8a;border-radius:50%;width:46px;height:46px;color:white;background:none;transition:background .25s,color .25s}
+
+.switcher{display:flex;align-items:center;gap:11px;position:absolute;bottom:30px;left:calc(41% + 32px);text-shadow:0 1px 6px #0006;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}
+.switcher button{display:grid;place-items:center;border:1px solid #ffffff8a;border-radius:50%;width:46px;height:46px;color:white;background:#09163542;transition:background .25s,color .25s}
 .switcher button:hover{background:white;color:var(--sea)}
 .switcher button:first-child svg{rotate:180deg}
 .switcher button+button{margin-right:12px}
@@ -104,25 +101,26 @@ body .cookie-actions #cookie-accept{background:var(--sea)}
 .portal-page .head #nav{display:none;position:absolute;inset:100% 0 auto;width:100%;background:white;flex-direction:column;align-items:stretch;padding:20px 5vw 36px;box-shadow:0 15px 24px #0026591a;gap:0;max-height:calc(100dvh - 80px);overflow:auto}
 .portal-page .head #nav.open{display:flex}
 body.portal-page[data-route] header .head #nav a{font-size:21px;color:var(--ink)!important;padding:11px 0}
-.cover-inner{min-height:585px}
-.cover .manifest h1{font-size:8.7vw}
-html[lang=en] .manifest h1{font-size:7.15vw}
+.cover-inner{min-height:505px;padding-block:64px}
+.cover .manifest h1{font-size:7.1vw}
+html[lang=en] .manifest h1{font-size:5.9vw}
 .choose .wrap{gap:28px}
 }
+@media(min-width:761px) and (max-width:1050px){.manifest .discover{font-size:15px;padding:14px 17px;gap:10px}.switcher i{width:48px}.switcher{left:calc(41% + 18px);gap:7px}.gallery .frame figcaption{right:18px;font-size:10px}}
 @media(max-width:760px){
 .portal-page .head{height:68px;gap:13px}
 .portal-page .head .brand{font-size:21px!important;gap:5px}
 .portal-page .head .header-actions{gap:10px}
-.head .support{padding:10px 14px;font-size:14px;gap:6px}
+.head .support{padding:10px 14px;min-height:44px;font-size:14px;gap:6px}
 .head .support svg{width:16px}
 .head .language-menu summary svg:first-child{display:none}
 .cover-inner{display:flex;align-items:stretch;flex-direction:column;min-height:0;padding:0}
-.cover .manifest{width:100%;padding:36px 5% 28px}
-.cover .manifest h1,html[lang=en] .cover .manifest h1{font-size:clamp(55px,15.2vw,86px)}
-.cover .manifest p{margin:20px 0;max-width:29em;font-size:17px}
+.cover .manifest{width:100%;padding:28px 5% 25px}
+.cover .manifest h1,html[lang=en] .cover .manifest h1{font-size:clamp(46px,13.4vw,74px)}
+.cover .manifest p{margin:16px 0;max-width:29em;font-size:16px}
 .manifest .discover{padding:12px 17px;gap:12px;font-size:15px}
-.cover .gallery{position:relative;inset:auto;aspect-ratio:1.21;max-height:450px;border-radius:25% 0 0 0 / 32% 0 0 0}
-.cover .rays{width:76px;left:auto;right:0;top:auto;bottom:min(76vw,404px)}
+.cover .gallery{position:relative;inset:auto;aspect-ratio:1.06;max-height:480px;border-radius:52px 0 0 0}
+
 .switcher{bottom:14px;left:5%;gap:6px}
 .switcher button{width:42px;height:42px;background:#061b5299;border-color:#ffffffba}
 .switcher span,.switcher i{display:none}
@@ -141,19 +139,19 @@ body .cookie-copy p{font-size:13px}
 @media(max-width:410px){
 .portal-page .head{gap:9px}
 .portal-page .head .brand{font-size:18px!important}
-.head .support{padding:10px 12px}
-.head .support svg{display:none}
+.head .support{padding:11px 13px}
+.head .support svg{width:14px}
 .portal-page .head .header-actions{gap:6px}
 .head .language-menu summary{padding:3px;font-size:13px}
 }
-@media(max-width:350px){.portal-page .head .brand svg{width:21px}.portal-page .head .brand{font-size:16px!important}}
+@media(max-width:350px){.head .support svg{display:none}.portal-page .head .brand svg{width:21px}.portal-page .head .brand{font-size:16px!important}}
 @media(prefers-reduced-motion:no-preference){
 body:not(.motion-paused) .manifest{animation:rise-in .75s cubic-bezier(.2,.8,.2,1) backwards}
 body:not(.motion-paused) .gallery{animation:expand-in .86s cubic-bezier(.2,.8,.2,1) backwards}
 }
 @keyframes rise-in{from{opacity:.45;translate:0 26px}}
 @keyframes expand-in{from{clip-path:inset(0 0 0 23% round 50% 0 0 0)}to{clip-path:inset(0 round 0)}}
-.gallery .frame:first-child img{object-position:40% center}
+.gallery .frame:first-child img{object-position:48% 25%}
 .diagonal{display:inline-block;width:1em;height:1em;vertical-align:-.12em}
 .portal-page .collaborators .collaborator-logo{background:#103776;border-radius:14px;padding:18px}
 .portal-page .collaborators .collaborator-logo img{width:100%;max-width:225px;max-height:100px;height:auto;object-fit:contain}
@@ -180,10 +178,10 @@ body:not(.motion-paused) .gallery{animation:expand-in .86s cubic-bezier(.2,.8,.2
 .panorama:not(:has(.range,.sky-program-photo)) .caption p{width:100%;margin-top:16px}
 .panorama:not(:has(.range,.sky-program-photo)) .caption em{display:inline}
 .portal-page .participate-links{grid-template-columns:1fr}
-.gallery .frame:first-child img{object-position:49% center}
+.gallery .frame:first-child img{object-position:46% 32%}
 }
-@media(min-width:761px) and (max-width:1024px){.gallery .frame:first-child img{object-position:77% center}}
-@media(max-width:380px){.cover .rays{width:55px;right:-7px}.gallery .frame figcaption{right:10px;font-size:9px}}
+@media(min-width:761px) and (max-width:1024px){.gallery .frame:first-child img{object-position:50% center}}
+@media(max-width:380px){.gallery .frame figcaption{right:10px;font-size:9px}}
 .participate-links svg.diagonal{width:23px;height:23px;background:none;border-radius:0;padding:0}
 .portal-page .participate-links a{grid-template-columns:48px minmax(0,1fr) 24px}
 .portal-page .participate-links h3{overflow-wrap:break-word}

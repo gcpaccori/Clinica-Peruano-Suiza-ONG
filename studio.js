@@ -29,9 +29,8 @@
     frame=0;
     const box=cover.getBoundingClientRect();
     const progress = document.documentElement.classList.contains('quiet') ? 0 : Math.max(0,Math.min(1,-box.top/box.height));
-    cover.style.setProperty('--grow',1+progress*.055);
+    cover.style.setProperty('--grow',1+progress*.035);
     cover.style.setProperty('--drift',progress*8+'%');
-    cover.style.setProperty('--turn',progress*90+'deg');
   }
   function queue(){if(!frame) frame=requestAnimationFrame(paint)}
   ['scroll','resize','pageshow'].forEach(name=>addEventListener(name,queue,{passive:true}));
