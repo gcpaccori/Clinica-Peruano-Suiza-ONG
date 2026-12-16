@@ -37,11 +37,6 @@ body[data-route=actualidad]{--sky:#dec3ff;--far:#988ace;--middle:#6557a9;--near:
 .sky-chapter-photo img{transition:scale .45s}
 .journal-feature{border-radius:26px}
 .journal-media:not(.journal-media-vector){clip-path:inset(0 round calc((1 - var(--open,1))*35%) 0 0 0)}
-.journal-cover-tiles{rotate:calc(var(--pass,0)*14deg)}
-.journal-cover-tiles a:nth-child(even){translate:0 calc(var(--pass,0)*50px)}
-.journal-home-card,.journal-cover-tiles a,.journal-stamp{border-radius:18px}
-.journal-home-card:hover .journal-home-icon{rotate:4deg}
-.journal-home-icon{transition:rotate .35s}
 .portal-page .portal-grid{gap:18px}
 .portal-page .portal-grid .portal-card{border:0;background:#eef5ff!important;padding:clamp(23px,2.5vw,42px);border-radius:24px;min-width:0}
 .portal-page .portal-grid .portal-card:nth-child(3n+2){background:#fff4df!important}
@@ -60,11 +55,7 @@ body[data-route=actualidad]{--sky:#dec3ff;--far:#988ace;--middle:#6557a9;--near:
 .portal-page .portal-band .btn{background:white;color:var(--ink)}
 .portal-page .mobile-donate{transition:opacity .25s}
 .portal-page .hide-gift .mobile-donate,body.portal-page.hide-gift .mobile-donate{display:none}
-@media(min-width:961px){
-.journal-index{position:sticky;top:77px;z-index:5}
-.journal-index a.current{background:var(--gd);color:white}
-.journal-index a.current>*{color:white}
-}
+
 @media(max-width:960px){
 .portal-page .organization .org-grid{grid-template-columns:1fr;gap:30px}
 .panorama .hero-actions{gap:12px}
@@ -104,8 +95,6 @@ html.quiet main *,html.quiet main *::after,html.quiet main *::before{animation:n
 body[data-route=donar] .mobile-donate{display:none!important}
 .mask-def{position:absolute}
 .panorama .sky-program-photo{clip-path:url(#portrait)}
-.journal-index a.current>span:first-child{color:white}
-.journal-chapter-top a,.journal-index a{scroll-margin-top:100px}
 .book{background:linear-gradient(155deg,#dfedff,white 38%,#edf4ff);color:#103776;font-family:Arial,sans-serif}
 .book header{align-items:center;border-bottom:1px solid #c8daef}
 .book header a:first-child{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.06em;text-decoration:none}
@@ -121,11 +110,3 @@ body[data-route=donar] .mobile-donate{display:none!important}
 .book button{background:#103776}
 @media(max-width:420px){.book main,.book header{padding:15px}.book header a:first-child{font-size:21px}}
 @media(prefers-reduced-motion:no-preference){.book main{animation:appear .5s ease-out}}
-/* Keep the mobile chapter index and its four links unobstructed. */
-[data-route=ods] .mobile-donate{display:none}
-@media(prefers-reduced-motion:no-preference){
-.journal-home-card:nth-child(1) .journal-home-icon,.journal-chapter:nth-child(1) .journal-stamp{view-transition-name:goal-three}
-.journal-home-card:nth-child(2) .journal-home-icon,.journal-chapter:nth-child(2) .journal-stamp{view-transition-name:goal-four}
-.journal-home-card:nth-child(3) .journal-home-icon,.journal-chapter:nth-child(3) .journal-stamp{view-transition-name:goal-ten}
-.journal-home-card:nth-child(4) .journal-home-icon,.journal-chapter:nth-child(4) .journal-stamp{view-transition-name:goal-seventeen}
-}

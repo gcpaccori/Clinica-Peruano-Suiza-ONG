@@ -4,10 +4,8 @@
   const toggle = $('#motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const cover = $('.panorama,.sdg-journal-cover');
+  const cover = $('.panorama');
   const portrait = $('#portrait path');
-  const contents = all('.journal-index a');
-  const chapters = contents.map(a => document.getElementById(a.hash.slice(1)));
   const photos = all('.sky-chapter,.journal-media,.cps-team,.portal-band');
   const cta = $('.panorama .hero-actions .btn');
   const active = new Set();
@@ -18,7 +16,6 @@
     const quiet = root.classList.contains('quiet');
     const box = cover?.getBoundingClientRect();
     const action = cta?.getBoundingClientRect();
-    const positions = chapters.map(el => el?.getBoundingClientRect().top);
     const progress = Array.from(active, el => {
       const rect = el.getBoundingClientRect();
       return [el, quiet ? 1 : clamp((innerHeight-rect.top)/Math.min(rect.height*.85,innerHeight*.75))];
@@ -33,13 +30,6 @@
     }
     if (action) document.body.classList.toggle('hide-gift', action.bottom>78 && action.top<innerHeight);
     progress.forEach(([el,n]) => el.style.setProperty('--open', n.toFixed(3)));
-    let index = -1;
-    positions.forEach((top,i) => { if (top < innerHeight*.45) index = i; });
-    contents.forEach((link,i) => {
-      link.classList.toggle('current', i === index);
-      if (i === index) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
   }
   function queue() { if (!frame) frame = requestAnimationFrame(render); }
   function sync() {
@@ -67,7 +57,7 @@
         if (!root.classList.contains('quiet')) target.classList.add('arrival');
       });
     }, {threshold:.07});
-    all('.portal-card,.culture-value,.journal-home-card,.journal-story,.journal-measure,.giving-list a,.process-item,.fund-menu button,.participate-links a,.collaborator-card,.program-sdg,.bank-card,.faq details').forEach(el => {
+    all('.portal-card,.culture-value,.journal-story,.journal-measure,.giving-list a,.process-item,.fund-menu button,.participate-links a,.collaborator-card,.program-sdg,.bank-card,.faq details').forEach(el => {
       el.style.setProperty('--lag', (Array.from(el.parentNode.children).indexOf(el)%4)*65+'ms');
       arrival.observe(el);
     });
