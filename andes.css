@@ -1,0 +1,99 @@
+body[data-route=home]{background:white;--ink:#103776;--red:#cb2437}
+.head .brand{display:flex;align-items:center;gap:9px}
+.portal-page .head .brand{font-size:clamp(22px,2vw,30px)!important}
+.head .brand svg{width:1.55em}
+.portal-page .head .header-actions>.btn,.andes .hero-give-button{background:var(--red);color:white;border:none}
+.andes{position:relative;isolation:isolate}
+.vista{position:relative;isolation:isolate;overflow:hidden;background:#174f82;color:white;min-height:clamp(580px,78svh,875px);display:grid;align-items:center;padding:64px 0 134px}
+.mountains,.vista:after{position:absolute;inset:0;z-index:-2}
+.mountains img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 56%;transform:translateY(calc(var(--travel,0px)*.32)) scale(var(--zoom,1))}
+.vista:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,30,71,.86),rgba(7,37,82,.55) 38%,rgba(10,42,85,.05) 76%),linear-gradient(0deg,#001c48a8,transparent 48%)}
+.vista .intro{transform:translateY(calc(var(--travel,0px)*.09))}
+.vista h1{font:750 clamp(65px,7.35vw,123px)/.96 Arial,sans-serif;letter-spacing:-.071em;color:white;margin:0}
+.vista h1 em{font:italic 400 1.09em/.94 Georgia,serif;letter-spacing:-.066em}
+.intro p{max-width:26em;margin:26px 0;font:400 clamp(18px,1.5vw,23px)/1.48 Arial,sans-serif;color:white;letter-spacing:-.018em}
+.explore{display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:15px;font-weight:650}
+.explore span{border:1px solid #ffffffab;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;font:22px Arial;transition:.3s}
+.explore:hover span{background:white;color:var(--ink);transform:translateY(4px)}
+.thread{position:absolute;width:53%;right:-1%;top:24%;pointer-events:none;filter:drop-shadow(0 2px 6px #102f6444);transform:translateY(calc(var(--travel,0px)*.16)) rotate(calc(var(--travel,0px)*.012deg))}
+.thread path{stroke-dasharray:1}
+.credits{position:absolute;right:5%;bottom:100px;display:flex;gap:16px;align-items:center}
+.credits .motion-toggle{color:white;font-size:13px;text-shadow:0 1px 5px #051831}
+.credits summary{list-style:none;border:1px solid;border-radius:50%;width:26px;text-align:center;font:italic 700 17px/24px Georgia}
+.credits details div{position:absolute;bottom:100%;right:0;background:white;padding:12px;border-radius:12px;color:var(--ink);width:max-content;font-size:13px}
+.andes .dock{position:relative;margin-top:-75px}
+.dock .hero-gift{max-width:none;padding:26px 30px 18px;display:grid;grid-template-columns:1fr 1fr .55fr;gap:0 18px;align-items:center;box-shadow:0 16px 48px #10377518;border:0;border-radius:26px}
+.dock .quick-gift-selects{margin:0;grid-template-columns:105px minmax(0,1fr)}
+.dock .hero-amounts span,.dock select{border-radius:15px;background:white;min-height:54px;display:grid;place-items:center}
+.dock select{display:block;padding:8px 10px}
+.dock .hero-amounts input:checked+span{background:var(--ink);color:white}
+.dock .hero-give-button{margin:0;min-height:54px;justify-content:center;gap:18px;border-radius:15px;font-size:18px}
+.dock .hero-gift-links{grid-column:1/-1;justify-content:flex-start;gap:22px;color:#435978}
+.care-landscape h2,.giving-atlas h2{font-size:clamp(42px,5.25vw,86px);max-width:14em;letter-spacing:-.065em}
+.care-scene .care-art{border-radius:26px;background:#e8f2ff;transform:translateY(var(--rise,0))}
+.care-scene:nth-child(2) .care-art{background:#fff3da}
+.care-scene:last-child .care-art{background:#ffeaee}
+.care-illustration path{stroke-dasharray:1;stroke-dashoffset:var(--trace,0)}
+.care-scene:focus .care-art{transform:none}
+.care-scene:focus path{stroke-dashoffset:0}
+.care-scene .care-text{transform:translateY(var(--rise,0))}
+@media(prefers-reduced-motion:no-preference){
+body:not(.motion-paused) .thread path{animation:route 2s .15s cubic-bezier(.32,.08,.15,1) backwards}
+body:not(.motion-paused) .intro h1,body:not(.motion-paused) .intro p{animation:lift .8s ease-out backwards}
+body:not(.motion-paused) .intro p{animation-delay:.12s}
+}
+@keyframes route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lift{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:1050px){
+.dock .hero-gift{grid-template-columns:1fr 1fr;gap:14px}
+.dock .hero-gift-links{grid-column:1;grid-row:2;margin:0}
+.dock .hero-give-button{grid-column:2;grid-row:2}
+.vista h1{font-size:7.6vw}
+.intro p{max-width:46vw}
+}
+@media(max-width:760px){
+.head .brand{gap:5px}
+.portal-page .head .brand{font-size:20px!important}
+.head .brand svg{width:30px}
+.vista{min-height:0;padding:46px 0 200px;align-items:start}
+.vista:after{background:linear-gradient(160deg,#052556ef,#0c306e88 45%,#143b7111 70%,#06182e99)}
+.vista h1{font-size:clamp(39px,11.1vw,65px)}
+.intro p{font-size:17px;max-width:25em;margin:18px 0}
+.thread{width:min(70%,320px);top:auto;bottom:72px;right:-5%}
+.credits{bottom:44px}
+.andes .dock{margin-top:-36px}
+.dock .hero-gift{display:flex;flex-direction:column;align-items:stretch;padding:17px;gap:10px;border-radius:21px}
+.dock .hero-amounts span,.dock select{min-height:46px;font-size:15px;border-radius:12px}
+.dock select{font-size:14px;padding:6px}
+.dock .quick-gift-selects{grid-template-columns:90px minmax(0,1fr)}
+.dock .hero-gift-links{justify-content:space-between;gap:5px;font-size:12px}
+.care-scene .care-text,.care-scene .care-art{transform:none}
+}
+@media(max-width:400px){
+.portal-page .head .brand{font-size:18px!important}
+.head .brand svg{width:25px}
+.portal-page .head .header-actions>.btn{padding:9px 13px}
+}
+body.at-intro .mobile-donate{display:none}
+.cookie-inner{padding:12px 0}
+.cookie-copy h2{display:none}
+.cookie-copy p{font-size:14px;line-height:1.4}
+@media(min-width:1051px){
+.consent-visible .vista{min-height:clamp(510px,calc(100svh - 230px),850px);padding:42px 0 118px}
+}
+@media(max-width:760px){
+.vista:after{background:linear-gradient(160deg,#052556f5,#0a2c68a8 50%,#143b7111 75%,#06182e99)}
+.vista .intro p{font-size:16px}
+.cookie-copy p{font-size:13px}
+.cookie-actions{margin-top:8px}
+.cookie-actions button{min-height:42px;padding:7px 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.credits .motion-toggle{display:none}}
+.organization{overflow:clip}
+.org-grid>*{min-width:0}
+@media(max-width:900px){
+.portal-page .organization .org-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:360px){
+.dock .hero-gift-links{flex-direction:column}
+}
