@@ -55,7 +55,6 @@ if(headline){const lines=headline.innerHTML.split(/<br\s*\/?\s*>/i);if(lines.len
 if(photo&&!photo.parentElement.classList.contains("image-window")){const windowEl=document.createElement("div");windowEl.className="image-window";photo.before(windowEl);windowEl.append(photo);}
 fundPanels.forEach((panel,i)=>{const mask=document.createElement("span");mask.className="fund-mask";mask.setAttribute("aria-hidden","true");panel.append(mask);panel.querySelectorAll("h3, :scope > p, li, :scope > a").forEach((el,j)=>el.style.setProperty("--seq",String(j)));});
 document.querySelectorAll(".process-item").forEach((el,i)=>el.style.setProperty("--step-i",String(i)));
-const meter=document.createElement("div");meter.className="scroll-meter";meter.setAttribute("aria-hidden","true");meter.append(document.createElement("span"));document.body.append(meter);
 let pathLength=0;try{pathLength=process?.getTotalLength()||0}catch{}
 if(pathLength)process.style.setProperty("--trace-length",String(pathLength));
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -77,8 +76,6 @@ function clearMotion(){
 function render(){
  frame=0;if(!canMove())return;
  const viewport=window.innerHeight||document.documentElement.clientHeight;
- const doc=document.documentElement;const progress=clamp(window.scrollY/Math.max(1,doc.scrollHeight-viewport));
- meter.style.setProperty("--scroll-progress",String(progress));
  px=mix(px,tx,.16);py=mix(py,ty,.16);
  if(hero){const b=hero.getBoundingClientRect();if(b.bottom>0&&b.top<viewport){
  const t=clamp(-b.top/Math.max(1,b.height));const n=(v)=>Math.round(v);

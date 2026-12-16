@@ -5,9 +5,31 @@
   const cover = document.querySelector('.cover');
   const currency = document.querySelector('#hero-currency');
   let index = 0, start, frame;
+  const title = cover.querySelector('h1');
+  const message = cover.querySelector('.manifest p');
+  const stories = [
+    [title.firstChild.data, title.querySelector('span').textContent, message.textContent],
+    ...(document.documentElement.lang === 'en' ? [
+      ['Care starts','at home.', 'Help families learn how to prevent illness and when to seek medical care.'],
+      ['Care closer','to home.', 'Help families in remote communities reach a checkup or get urgent care.']
+    ] : [
+      ['Cuidar se','aprende.', 'Ayuda a que más familias sepan cómo prevenir enfermedades y cuándo buscar atención.'],
+      ['Llegar más','lejos.', 'Apoya a familias de comunidades alejadas para que accedan a controles y atención urgente.']
+    ])
+  ];
   function change(delta) {
     index = (index + delta + slides.length) % slides.length;
     slides.forEach((slide,i) => slide.setAttribute('aria-hidden', i !== index));
+    const [first, last, copy] = stories[index];
+    title.firstChild.data = first;
+    title.querySelector('span').textContent = last;
+    message.textContent = copy;
+    if (!root.classList.contains('quiet') && !reduced.matches && title.animate) {
+      for (const element of [title, message]) element.animate(
+        [{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+        {duration:320,easing:'ease-out'});
+    }
+    queue();
     controls.querySelector('span').textContent = '0'+(index+1);
     controls.style.setProperty('--step',index*100+'%');
   }
@@ -30,6 +52,7 @@
   const origin = document.querySelector('.give-start');
   const header = document.querySelector('header');
   const menu = header.querySelector('.menu');
+  const row = slot.parentElement;
   const banner = document.querySelector("#cookie-banner");
   const root = document.documentElement;
   const body = document.body;
@@ -46,19 +69,17 @@
     const next = !menuOpen && home.bottom < bottom - 4 && clearance > (atStart === false ? 94 : 62);
     if (quiet || menuOpen) flight?.cancel();
     if (!next && atStart === false) return;
-    const before = slot.getBoundingClientRect();
     const moved = next !== atStart;
+    const before = moved ? slot.getBoundingClientRect() : null;
     const animate = moved && atStart !== undefined && !quiet && !menuOpen &&
       before.bottom > 0 && before.top < innerHeight && slot.animate;
     if (moved) flight?.cancel();
     if (next) {
-      const row = slot.parentElement.getBoundingClientRect();
-      const dx = home.left + home.width/2 - (row.right - before.width/2);
-      const dy = home.top + home.height/2 - (row.top + row.height/2);
-      slot.style.setProperty('--dx', dx+'px');
+      const anchor = row.getBoundingClientRect();
+      const dx = home.left + home.width/2 - (anchor.left + slot.offsetWidth/2);
+      const dy = home.top + home.height/2 - (anchor.top + anchor.height/2);
+      if (slot.style.getPropertyValue('--dx') !== dx+'px') slot.style.setProperty('--dx', dx+'px');
       slot.style.setProperty('--dy', dy+'px');
-      const shift = (before.width + parseFloat(getComputedStyle(slot.parentElement).columnGap))+'px';
-      if (body.style.getPropertyValue('--lang-shift') !== shift) body.style.setProperty('--lang-shift', shift);
     }
     if (!moved) return;
     body.classList.toggle('gift-at-start', next);
@@ -78,14 +99,16 @@
   sizeObserver.observe(slot);
   if (banner) sizeObserver.observe(banner);
   document.fonts.ready.then(queue);
+  reduced.addEventListener('change',queue);
   placeGift();
   function paint(){
     frame=0;
-    placeGift();
     const box=cover.getBoundingClientRect();
-    const progress = document.documentElement.classList.contains('quiet') ? 0 : Math.max(0,Math.min(1,-box.top/box.height));
-    cover.style.setProperty('--grow',1+progress*.035);
-    cover.style.setProperty('--drift',progress*8+'%');
+    if (box.bottom >= 0 || atStart) placeGift();
+    if (box.bottom < 0) return;
+    const progress = reduced.matches || root.classList.contains('quiet') ? 0 : Math.max(0,Math.min(1,-box.top/box.height));
+    cover.style.setProperty('--grow',1+progress*.06);
+    cover.style.setProperty('--drift',progress*14+'%');
   }
   function queue(){if(!frame) frame=requestAnimationFrame(paint)}
   ['scroll','resize','pageshow'].forEach(name=>addEventListener(name,queue,{passive:true}));
