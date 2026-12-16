@@ -3,8 +3,8 @@
 body.portal-page,body.book{font-family:DM,Arial,sans-serif;--ink:var(--deep);--red:var(--hot)}
 body :is(h1,h2,h3,h4,p,button,input,select,textarea,.brand,.btn,.lead,.menu,.return),body main em{font-family:DM,Arial,sans-serif!important}
 body main :is(h1,h2,h3){letter-spacing:-.055em}
-body.portal-page header{background:#fff;position:relative;top:auto;z-index:40;border:0}
-.portal-page .head{height:86px;justify-content:space-between;width:90%;max-width:1600px}
+body.portal-page header{background:white;position:sticky;top:0;z-index:50;border:0;box-shadow:0 1px 0 #10285312,0 5px 16px #06285a06}
+.portal-page .head{height:var(--bar);justify-content:space-between;width:90%;max-width:1600px}
 .portal-page .head .brand{font-weight:830;letter-spacing:-.059em;font-size:clamp(22px,2vw,31px)!important}
 .portal-page .head .brand svg{width:1.46em}
 .portal-page .head #nav{margin:0;gap:clamp(15px,2vw,35px)}
@@ -20,7 +20,34 @@ body.portal-page header{background:#fff;position:relative;top:auto;z-index:40;bo
 .head .menu[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
 .head .menu[aria-expanded=true] i+i{transform:translateY(-3.5px) rotate(-45deg)}
 .portal-page .head .header-actions{gap:22px}
-html{scroll-padding-top:24px}
+html{--bar:66px;--trim:20px;scroll-padding-top:calc(var(--bar) + 12px)}
+@media(max-width:760px){html{--bar:58px;--trim:10px}}
+/* The top inset scrolls away with the page. The navigation stays in flow. */
+@supports (animation-timeline:scroll(root)) {
+ @media(prefers-reduced-motion:no-preference){
+  html:not(.quiet) body.portal-page header{top:calc(-1 * var(--trim))}
+  html:not(.quiet) .portal-page .head{height:calc(var(--bar) + var(--trim));animation:compact-header linear both;animation-timeline:scroll(root);animation-range:0px var(--trim)}
+ }
+}
+@keyframes compact-header{from{padding-top:0}to{padding-top:var(--trim)}}
+.portal-page .head .support{min-height:44px;line-height:1.1}
+.portal-page .head .support:focus-visible,.head .menu:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.portal-page .head .menu{min-height:44px}
+.portal-page .head .language-options{top:calc(100% + 6px);z-index:3}
+.portal-page .head .language-options a{min-height:44px}
+body.book header{position:sticky;top:0;z-index:50;background:white;min-height:var(--bar);padding-block:9px;gap:14px}
+.book #switch{margin-left:auto}
+.book header .support{display:inline-flex;align-items:center;gap:7px;background:#d71c39;color:white;text-decoration:none;font-weight:700;border-radius:40px;padding:10px 19px;min-height:44px}
+.book header .support svg{fill:currentColor}
+@media(max-width:520px){
+ .book header{padding:7px 12px;gap:8px}
+ .book header a:first-child{font-size:17px;gap:4px}
+ .book header a:first-child svg{width:24px}
+ .book header .support{padding:9px 14px;font-size:14px}
+ .book header .support svg{display:none}
+ .book #switch{font-size:13px}
+}
+@media print{body.portal-page header,body.book header{position:static}}
 .cover{color:white;background:linear-gradient(130deg,#113fac,#052b80 65%);overflow:clip;position:relative;isolation:isolate}
 .cover-inner{min-height:clamp(550px,min(48vw,calc(93svh - 86px)),960px);display:flex;align-items:center;padding:86px 5vw 100px;position:relative;max-width:2000px;margin:auto}
 .manifest{width:38%;position:relative;z-index:2}
@@ -78,7 +105,7 @@ html[lang=en] .manifest h1{font-size:clamp(45px,5.92vw,118px)}
 .panorama .range{rotate:-4deg}
 .portal-page .portal-grid .portal-card{background:white!important;border:1px solid #d9e5f5;border-radius:18px}
 .portal-page .portal-section:not(.portal-tint) .portal-grid .portal-card{background:#eff5ff!important;border:0}
-.portal-page .journal-index{top:0}
+.portal-page .journal-index{top:var(--bar)}
 .portal-page .journal-chapter{scroll-margin-top:95px}
 .portal-page .journal-home-grid{gap:16px}
 .portal-page .journal-home-card{border-radius:22px}
@@ -98,7 +125,7 @@ body .cookie-actions #cookie-accept{background:var(--sea)}
 @media(max-width:1050px){
 .portal-page .head .menu{display:block;order:3;padding:10px 0 10px 6px}
 .portal-page .head .header-actions{margin-left:auto;order:2}
-.portal-page .head #nav{display:none;position:absolute;inset:100% 0 auto;width:100%;background:white;flex-direction:column;align-items:stretch;padding:20px 5vw 36px;box-shadow:0 15px 24px #0026591a;gap:0;max-height:calc(100dvh - 80px);overflow:auto}
+.portal-page .head #nav{display:none;position:absolute;inset:100% 0 auto;width:100%;background:white;flex-direction:column;align-items:stretch;padding:20px 5vw 36px;box-shadow:0 15px 24px #0026591a;gap:0;max-height:calc(100dvh - var(--bar) - var(--trim));overflow:auto;overscroll-behavior:contain}
 .portal-page .head #nav.open{display:flex}
 body.portal-page[data-route] header .head #nav a{font-size:21px;color:var(--ink)!important;padding:11px 0}
 .cover-inner{min-height:505px;padding-block:64px}
@@ -108,7 +135,7 @@ html[lang=en] .manifest h1{font-size:5.9vw}
 }
 @media(min-width:761px) and (max-width:1050px){.manifest .discover{font-size:15px;padding:14px 17px;gap:10px}.switcher i{width:48px}.switcher{left:calc(41% + 18px);gap:7px}.gallery .frame figcaption{right:18px;font-size:10px}}
 @media(max-width:760px){
-.portal-page .head{height:68px;gap:13px}
+.portal-page .head{gap:13px}
 .portal-page .head .brand{font-size:21px!important;gap:5px}
 .portal-page .head .header-actions{gap:10px}
 .head .support{padding:10px 14px;min-height:44px;font-size:14px;gap:6px}

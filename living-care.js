@@ -4,6 +4,10 @@ const menu=document.querySelector(".menu"), nav=$("nav");
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});
 function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.remove("open")}
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("click",e=>{
+ if(nav.classList.contains("open")&&!menu.contains(e.target)&&!nav.contains(e.target)) closeMenu();
+});
+matchMedia("(max-width:1050px)").addEventListener?.("change",closeMenu);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){closeMenu();menu.focus()}});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const el=$(a.hash.slice(1));if(el&&el.tagName==="DETAILS")el.open=true}));
 const fundButtons=[...document.querySelectorAll("[data-fund]")],fundPanels=[...document.querySelectorAll("[data-fund-key]")];
