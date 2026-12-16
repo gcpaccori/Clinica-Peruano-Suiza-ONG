@@ -52,7 +52,7 @@ body.book header{position:sticky;top:0;z-index:50;background:white;min-height:va
 .portal-page .pathways{padding-block:clamp(55px,7vw,112px);width:90%;max-width:1600px}
 .path-heading,.path-title{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .path-heading a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;color:var(--sea)}
-.path-heading h2,.choose h2{font-size:clamp(45px,5.45vw,105px);font-weight:690;line-height:1;letter-spacing:-.068em}
+.path-heading h2{font-size:clamp(45px,5.45vw,105px);font-weight:690;line-height:1;letter-spacing:-.068em}
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:42px}
 .pathway{text-decoration:none}
 .pathway .window{aspect-ratio:1.12;overflow:hidden;border-radius:20px}
@@ -62,14 +62,6 @@ body.book header{position:sticky;top:0;z-index:50;background:white;min-height:va
 .path-title h3{font-size:clamp(30px,3vw,55px);line-height:1.1;font-weight:670}
 .path-title svg{rotate:-45deg;color:var(--sea)}
 .pathway p{color:#405372;font-size:18px;line-height:1.45}
-.choose{padding:6vw 0;background:#e9f4ff}
-.choose .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
-.choose .hero-gift{width:100%;max-width:none;border:0;border-radius:24px;padding:clamp(18px,2.4vw,42px);box-shadow:none}
-.choose p{font-size:20px;margin:20px 0}
-.choose .hero-give-button{background:var(--sea);color:white}
-.choose .hero-amounts span{font-size:17px}
-.choose .quick-gift-selects{grid-template-columns:100px minmax(0,1fr)}
-.choose .quick-gift-selects select{padding-inline:8px}
 .portal-page .panorama{background:#e9f3ff}
 .panorama .spread{padding-block:clamp(42px,5vw,90px)}
 .panorama .caption h1,.book h1,.sdg-journal h1{font-weight:720;letter-spacing:-.07em;line-height:.97}
@@ -102,7 +94,6 @@ body .cookie-actions #cookie-accept{background:var(--sea)}
 .portal-page .head #nav{display:none;position:absolute;inset:100% 0 auto;width:100%;background:white;flex-direction:column;align-items:stretch;padding:20px 5vw 36px;box-shadow:0 15px 24px #0026591a;gap:0;max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain}
 .portal-page .head #nav.open{display:flex}
 body.portal-page[data-route] header .head #nav a{font-size:21px;color:var(--ink)!important;padding:11px 0}
-.choose .wrap{gap:28px}
 }
 @media(max-width:760px){
 .portal-page .head{gap:13px}
@@ -111,13 +102,11 @@ body.portal-page[data-route] header .head #nav a{font-size:21px;color:var(--ink)
 .head .support{padding:10px 14px;min-height:44px;font-size:14px;gap:6px}
 .head .support svg{width:16px}
 .head .language-menu summary svg:first-child{display:none}
-.paths,.choose .wrap{grid-template-columns:minmax(0,1fr)}
+.paths{grid-template-columns:minmax(0,1fr)}
 .paths{gap:32px;margin-top:28px}
 .pathway .window{aspect-ratio:1.45}
 .path-heading{align-items:start;flex-direction:column;gap:15px}
-.path-heading h2,.choose h2{font-size:clamp(36px,9vw,53px)}
-.choose{padding:46px 0}
-.choose p{font-size:17px;margin:12px 0}
+.path-heading h2{font-size:clamp(36px,9vw,53px)}
 body.portal-page .panorama .caption h1{font-size:clamp(37px,10.3vw,65px)}
 body .cookie-actions button{padding:8px 15px}
 body .cookie-copy p{font-size:13px}
@@ -140,10 +129,6 @@ body .cookie-copy p{font-size:13px}
 .panorama:not(:has(.range,.sky-program-photo)) .caption p{max-width:25em;width:39%;margin:0 0 6px}
 .portal-page[data-route=programas] .sky-section,.portal-page[data-route=nosotros] .organization,.portal-page[data-route=participa] .panorama+.portal-section,.portal-page[data-route=transparencia] .panorama+.portal-section{padding-top:12px;background:white}
 .portal-page[data-route=programas] .sky-section>.wrap,.portal-page[data-route=nosotros] .org-grid{width:90%;max-width:1600px}
-.portal-page .donate-copy h1{font-size:clamp(52px,6vw,108px);line-height:.98;font-weight:710;letter-spacing:-.069em;margin-bottom:24px;color:var(--ink)}
-.portal-page .donate-band{background:#ecf5ff}
-.portal-page .donate-copy,.portal-page .donate-copy .lead,.portal-page .donate-copy a{color:var(--ink)}
-.portal-page .donate-card{border:0;border-radius:24px;box-shadow:0 10px 55px #164a9b0b}
 .credit-link{display:inline-block;margin-top:20px;font-size:13px;color:#475875}
 .portal-page .participate-links{grid-template-columns:1fr 1fr}
 .portal-page .journal-home-card{background:var(--g);color:white;border:0;padding:clamp(16px,2vw,36px)}
@@ -161,7 +146,6 @@ body .cookie-copy p{font-size:13px}
 .participate-links svg.diagonal{width:23px;height:23px;background:none;border-radius:0;padding:0}
 .portal-page .participate-links a{grid-template-columns:48px minmax(0,1fr) 24px}
 .portal-page .participate-links h3{overflow-wrap:break-word}
-#planner .preview-note{display:block;color:#405372;font-size:14px;line-height:1.4;margin:14px 0}
 @media(min-width:1051px){.portal-page[data-route=programas] .sky-chapter{aspect-ratio:1/1.06}}
 @media(max-width:760px){.portal-page .journal-chapter{scroll-margin-top:18px}}
 .cover-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}

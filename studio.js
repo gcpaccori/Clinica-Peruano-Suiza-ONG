@@ -3,7 +3,6 @@
   const slides = [...gallery.children];
   const controls = document.querySelector('.switcher');
   const cover = document.querySelector('.cover');
-  const currency = document.querySelector('#hero-currency');
   let index = 0, start, frame;
   const title = cover.querySelector('h1');
   const message = cover.querySelector('.manifest p');
@@ -41,12 +40,6 @@
     if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.5) change(dx<0?1:-1);
     start=null;
   },{passive:true});
-  function labelAmounts() {
-    document.querySelectorAll('.hero-amounts input').forEach(input => input.nextElementSibling.textContent=(currency.value==='PEN'?'S/ ':'$')+input.value);
-  }
-  currency.addEventListener('change',labelAmounts);
-  addEventListener('pageshow',labelAmounts);
-  labelAmounts();
   // Measure the natural center of the header slot independently of its translated child.
   const slot = document.querySelector('.give-position');
   const origin = document.querySelector('.give-start');
