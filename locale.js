@@ -28,7 +28,7 @@ accept.addEventListener("click",()=>decide("accepted"));reject.addEventListener(
 prefs.addEventListener("click",()=>show(true));
 window.CPSConsent=Object.freeze({allowsOptional:()=>status()==="accepted"});
 if(!["accepted","rejected"].includes(status()))show();else close();
-async function resolve(){const explicit=params.get("lang");if(valid(explicit)){write("sessionStorage","cps_language_session",explicit);if(explicit!==lang)location.replace(target(explicit));return}
+async function resolve(){if("lost" in document.body.dataset)return;const explicit=params.get("lang");if(valid(explicit)){write("sessionStorage","cps_language_session",explicit);if(explicit!==lang)location.replace(target(explicit));return}
 if(lang==="en")return;
 const saved=read("localStorage","cps_language_preference")||read("sessionStorage","cps_language_session");if(valid(saved)){if(saved!==lang)location.replace(target(saved));return}
 let v=(navigator.languages||[navigator.language]).map(x=>String(x).toLowerCase()).find(x=>/^(es|en)(-|$)/.test(x))?.slice(0,2);
@@ -36,4 +36,3 @@ if(!v){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(
 v=v||"es";write("sessionStorage","cps_language_session",v);if(v!==lang)location.replace(target(v));
 }resolve();
 })();
-;(()=>{const foot=document.querySelector("footer");if(!foot)return;const legal=[...foot.querySelectorAll("h3")].find(x=>/información legal|legal information|^legal$/i.test(x.textContent));if(!legal)return;const en=document.documentElement.lang==="en";const a=document.createElement("a");a.href="libro-reclamaciones.html"+(en?"?lang=en":"");a.textContent=en?"Complaints Book":"Libro de Reclamaciones";a.style.cssText="display:block;width:fit-content;border:1px solid currentColor;border-radius:8px;padding:8px 12px;margin:6px 0;font-weight:700";legal.after(a)})();
