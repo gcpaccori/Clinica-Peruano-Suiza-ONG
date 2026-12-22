@@ -15,9 +15,10 @@
 </svg>
   <h2>Elige tu aporte</h2><form class="gift" id="gift"><fieldset><legend>¿Con cuánto quieres ayudar?</legend><div class="gift-options"><label><input type="radio" name="amount" value="5"><span>US$ 5</span></label><label><input type="radio" name="amount" value="10" checked><span>US$ 10</span></label><label><input type="radio" name="amount" value="20"><span>US$ 20</span></label><label><input type="radio" name="amount" value="50"><span>US$ 50</span></label><label><input type="radio" name="amount" value="other"><span>Otro</span></label></div></fieldset><label class="gift-other" id="gift-other" hidden>Escribe el monto<input type="number" name="custom" min="1" step="0.01" inputmode="decimal"></label><a class="btn gold" id="gift-online" target="_blank" rel="noopener noreferrer" hidden>Donar con tarjeta</a></form>
   <div id="cuentas">
+   <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
    <div id="transfer-pending">
-    <strong>Aún no recibimos donaciones.</strong>
-    <p>Publicaremos aquí los datos de la cuenta cuando esté habilitada, para donar desde el Perú o el extranjero.</p><dl class="blanks"><div><dt>Titular</dt><dd class="missing">Por completar</dd></div><div><dt>Banco</dt><dd class="missing">Por completar</dd></div><div><dt>Moneda</dt><dd class="missing">Por completar</dd></div><div><dt>CCI</dt><dd class="missing">Por completar</dd></div><div><dt>SWIFT, para el extranjero</dt><dd class="missing">Por completar</dd></div></dl>
+    <strong>Estamos habilitando la cuenta.</strong>
+    <p>Todavía no recibimos donaciones. Cuando esté lista, podrás donar aquí desde el Perú o el extranjero.</p>
    </div>
    <div id="transfer-account" hidden>
     <dl>
@@ -25,7 +26,6 @@
      <div><dt>Banco</dt><dd id="account-bank"></dd></div>
      <div><dt>Moneda</dt><dd id="account-currency"></dd></div>
     </dl>
-    <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
     <div class="transfer-number">
      <label for="account-cci">Código de cuenta interbancario (CCI)</label>
      <input id="account-cci" readonly dir="ltr" spellcheck="false">

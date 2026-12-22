@@ -14,11 +14,9 @@ Para verlo en local: `python3 -m http.server` y abrir `http://localhost:8000`.
 
 ## Qué falta para publicar
 
-La lista completa está en `DATOS-PENDIENTES.md`.
-
 1. **Cuenta para donaciones:** completar `donation-config.js` y poner `verified: true`. Aparecen el titular, el banco y el CCI. `international` (SWIFT y cuenta) habilita los datos para donar desde el extranjero y `cardUrl`, el pago con tarjeta en la página de un procesador.
 2. **Contacto:** completar `contact-config.js` y poner `verified: true`. Aparecen los canales y el formulario, que abre el correo del visitante. Con `whatsapp` aparece también un enlace en el pie de todas las páginas.
 3. **Logo y fotos:** el logo lo prepara marketing. Las fotos deben ser reales.
-4. **Datos legales:** completar `legal-config.js` y poner `verified: true`. Se llenan los datos en Nosotros y Libro de Reclamaciones. Los directivos se editan en Nosotros.
+4. **Datos legales:** completar `legal-config.js` y poner `verified: true`. Los datos aparecen en Nosotros y Libro de Reclamaciones. Los directivos se editan en Nosotros.
 5. **Libro de Reclamaciones:** habilitar la recepción según `CUMPLIMIENTO-PE.md`. Hoy la hoja es una vista previa.
 6. **Buscadores:** quitar `noindex,nofollow` de cada página al aprobar el lanzamiento.

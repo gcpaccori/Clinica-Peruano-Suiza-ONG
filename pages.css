@@ -77,6 +77,8 @@ body.portal-page .panel.solid :is(h2,h3,p){color:white}
 .register{margin:clamp(26px,3vw,46px) 0 0}
 .register>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 26px;align-items:center;border-top:1px solid #cfdcee;padding:18px 0}
 .register>div:last-child{border-bottom:1px solid #cfdcee}
+.register>div:not(:has(dd)){grid-template-columns:minmax(0,1fr)}
+.blanks[hidden]{display:none}
 .register dt{font-weight:660;font-size:19px;letter-spacing:-.02em;color:var(--deep)}
 .register dt small{display:block;font-size:16px;font-weight:430;letter-spacing:0;color:#3d5170;margin-top:3px;line-height:1.5;max-width:46em}
 .register dd{margin:0;font-size:15px;font-weight:650;color:#7a4700;background:#ffefcf;border-radius:9px;padding:6px 12px;white-space:nowrap}
@@ -182,11 +184,10 @@ body.portal-page .panel.solid :is(h2,h3,p){color:white}
 .abroad dd{margin:0;font-weight:680;text-align:right;overflow-wrap:anywhere}
 .portal-page footer .footer-whatsapp{display:block;width:fit-content;margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
-/* Details the organization still has to provide */
+/* Verified registration details */
 .blanks{margin:16px 0 0}
 .blanks div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-top:1px solid #10377624;font-size:16px}
 .blanks dt{font-weight:600;color:var(--deep)}
 .blanks dd{margin:0;font-weight:640;text-align:right;color:var(--deep);overflow-wrap:anywhere}
-.blanks dd.missing{font-size:14px;color:#7a4700;background:#fff;border:1px dashed #c08a35;border-radius:8px;padding:3px 10px;white-space:nowrap}
 .blanks.wide div{border-color:#cfdcee;padding:13px 0}
 body.portal-page .block h3.blanks-title{margin:44px 0 0}

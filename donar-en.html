@@ -15,9 +15,10 @@
 </svg>
   <h2>Choose your gift</h2><form class="gift" id="gift"><fieldset><legend>How much would you like to give?</legend><div class="gift-options"><label><input type="radio" name="amount" value="5"><span>US$ 5</span></label><label><input type="radio" name="amount" value="10" checked><span>US$ 10</span></label><label><input type="radio" name="amount" value="20"><span>US$ 20</span></label><label><input type="radio" name="amount" value="50"><span>US$ 50</span></label><label><input type="radio" name="amount" value="other"><span>Other</span></label></div></fieldset><label class="gift-other" id="gift-other" hidden>Enter the amount<input type="number" name="custom" min="1" step="0.01" inputmode="decimal"></label><a class="btn gold" id="gift-online" target="_blank" rel="noopener noreferrer" hidden>Donate by card</a></form>
   <div id="cuentas">
+   <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
    <div id="transfer-pending">
-    <strong>Donations are not open yet.</strong>
-    <p>We’ll publish the account details here once it is ready, for gifts from Peru or abroad.</p><dl class="blanks"><div><dt>Account holder</dt><dd class="missing">To be completed</dd></div><div><dt>Bank</dt><dd class="missing">To be completed</dd></div><div><dt>Currency</dt><dd class="missing">To be completed</dd></div><div><dt>CCI, within Peru</dt><dd class="missing">To be completed</dd></div><div><dt>SWIFT, from abroad</dt><dd class="missing">To be completed</dd></div></dl>
+    <strong>We are setting up the account.</strong>
+    <p>We are not accepting donations yet. Once it is ready, you will be able to give here, from Peru or abroad.</p>
    </div>
    <div id="transfer-account" hidden>
     <dl>
@@ -25,7 +26,6 @@
      <div><dt>Bank</dt><dd id="account-bank"></dd></div>
      <div><dt>Currency</dt><dd id="account-currency"></dd></div>
     </dl>
-    <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
     <div class="transfer-number">
      <label for="account-cci">Interbank account code (CCI)</label>
      <input id="account-cci" readonly dir="ltr" spellcheck="false">
