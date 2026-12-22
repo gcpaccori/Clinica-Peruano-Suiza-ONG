@@ -5,5 +5,9 @@ window.ONG_DONATIONS = Object.freeze({
   beneficiary: '',
   bank: '',
   currency: '', // PEN or USD
-  cci: ''
+  cci: '',
+  // Transfers from other countries. Shown when swift and account are both filled.
+  international: { swift: '', account: '', bankAddress: '' },
+  // Payment page of a card processor (https). {amount} is replaced by the chosen amount in US dollars.
+  cardUrl: ''
 });

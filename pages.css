@@ -155,3 +155,29 @@ body.portal-page .panel.solid :is(h2,h3,p){color:white}
  .channels>div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media print{.portal-page header,.portal-page footer,.cookie-banner{display:none!important}}
+
+/* Gift amounts */
+.gift{margin-top:26px}
+.gift fieldset{border:0;margin:0;padding:0;min-width:0}
+.gift legend{padding:0;margin-bottom:12px;font-size:18px;font-weight:600;color:var(--deep)}
+.gift-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gift-options label:last-child{grid-column:span 2}
+.gift-options input{position:absolute;opacity:0;pointer-events:none}
+.gift-options label{position:relative}
+.gift-options span{display:grid;place-items:center;min-height:54px;border:1.5px solid #9fb4d2;border-radius:14px;font-size:19px;font-weight:660;letter-spacing:-.02em;color:var(--deep);cursor:pointer;transition:background .15s,color .15s}
+.gift-options label:hover span{background:#eaf2ff}
+.gift-options input:checked+span{background:var(--sea);border-color:var(--sea);color:white}
+.gift-options input:focus-visible+span{outline:3px solid var(--sea);outline-offset:3px}
+.gift-other{display:grid;gap:6px;margin-top:14px;font-weight:600;color:var(--deep)}
+.gift-other input{font:inherit;border:1.5px solid #9fb4d2;border-radius:12px;min-height:50px;padding:10px 14px;width:100%}
+.gift [hidden]{display:none!important}
+.gift .btn{margin-top:18px;width:100%;text-align:center}
+.transfer-info .gift~#cuentas{margin-block:20px}
+.gift-summary{font-size:18px;font-weight:660;color:var(--deep);margin:0 0 12px}
+.abroad h3{font-size:22px;letter-spacing:-.035em;color:var(--deep);margin:0 0 6px}
+.abroad{margin-bottom:18px}
+.abroad dl{margin:0}
+.abroad dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #dae3f0;font-size:17px}
+.abroad dt{color:#4a6081}
+.abroad dd{margin:0;font-weight:680;text-align:right;overflow-wrap:anywhere}
+.portal-page footer .footer-whatsapp{display:block;width:fit-content;margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}

@@ -12,3 +12,16 @@
 if (window.ONG_CONTACT?.verified === true) {
   document.querySelectorAll('[data-channel]').forEach(el => { el.hidden = el.dataset.channel !== 'open'; });
 }
+// WhatsApp link in the footer of every page, once the number is confirmed.
+(() => {
+  const c = window.ONG_CONTACT;
+  const column = document.querySelector('footer .foot > div');
+  if (c?.verified !== true || !/^[0-9]{8,15}$/.test(c.whatsapp || '') || !column) return;
+  const a = document.createElement('a');
+  a.className = 'footer-whatsapp';
+  a.href = 'https://wa.me/' + c.whatsapp;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = document.documentElement.lang === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp';
+  column.append(a);
+})();
