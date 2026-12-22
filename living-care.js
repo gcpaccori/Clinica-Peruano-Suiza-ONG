@@ -12,7 +12,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const el=$(a.hash.slice(1));if(el&&el.tagName==="DETAILS")el.open=true}));
 const prefersReduced=matchMedia("(prefers-reduced-motion: reduce)");
 const canMove=()=>!prefersReduced.matches&&!document.body.classList.contains("motion-paused");
-document.querySelectorAll("img").forEach(img=>{const fail=()=>{const f=img.closest("figure");if(f)f.hidden=true};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail()});
+document.querySelectorAll("img").forEach(img=>{const fail=()=>{const spare=img.dataset.fallback;if(spare){delete img.dataset.fallback;img.src=spare;return}const f=img.closest("figure");if(f)f.hidden=true};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail()});
 /* Motion enhancement: no scroll interception, no external libraries, no hidden content without JS. */
 const hero=document.querySelector(".hero"),photo=document.querySelector(".hero-image img");
 const headline=hero?.querySelector("h1"),ribbon=hero?.querySelector(".ribbon"),thread=hero?.querySelector(".thread");
