@@ -25,3 +25,15 @@ if (window.ONG_CONTACT?.verified === true) {
   a.textContent = document.documentElement.lang === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp';
   column.append(a);
 })();
+// Registration details replace their blanks once verified.
+(() => {
+  const legal = window.ONG_LEGAL;
+  if (legal?.verified !== true) return;
+  document.querySelectorAll('[data-legal]').forEach(el => {
+    const key = el.dataset.legal;
+    const value = typeof legal[key] === 'string' ? legal[key].trim() : '';
+    if (!value || (key === 'ruc' && !/^[0-9]{11}$/.test(value))) return;
+    el.textContent = value;
+    el.classList.remove('missing');
+  });
+})();

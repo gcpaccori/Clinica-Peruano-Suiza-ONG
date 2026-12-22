@@ -181,3 +181,12 @@ body.portal-page .panel.solid :is(h2,h3,p){color:white}
 .abroad dt{color:#4a6081}
 .abroad dd{margin:0;font-weight:680;text-align:right;overflow-wrap:anywhere}
 .portal-page footer .footer-whatsapp{display:block;width:fit-content;margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Details the organization still has to provide */
+.blanks{margin:16px 0 0}
+.blanks div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-top:1px solid #10377624;font-size:16px}
+.blanks dt{font-weight:600;color:var(--deep)}
+.blanks dd{margin:0;font-weight:640;text-align:right;color:var(--deep);overflow-wrap:anywhere}
+.blanks dd.missing{font-size:14px;color:#7a4700;background:#fff;border:1px dashed #c08a35;border-radius:8px;padding:3px 10px;white-space:nowrap}
+.blanks.wide div{border-color:#cfdcee;padding:13px 0}
+body.portal-page .block h3.blanks-title{margin:44px 0 0}
