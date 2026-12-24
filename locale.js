@@ -31,8 +31,9 @@ if(!["accepted","rejected"].includes(status()))show();else close();
 async function resolve(){if("lost" in document.body.dataset)return;const explicit=params.get("lang");if(valid(explicit)){write("sessionStorage","cps_language_session",explicit);if(explicit!==lang)location.replace(target(explicit));return}
 if(lang==="en")return;
 const saved=read("localStorage","cps_language_preference")||read("sessionStorage","cps_language_session");if(valid(saved)){if(saved!==lang)location.replace(target(saved));return}
-let v=(navigator.languages||[navigator.language]).map(x=>String(x).toLowerCase()).find(x=>/^(es|en)(-|$)/.test(x))?.slice(0,2);
-if(!v){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),2500);try{const r=await fetch("/api/locale",{cache:"no-store",signal:ctl.signal});if(r.ok){const j=await r.json();if(valid(j.language))v=j.language}}finally{clearTimeout(timer)}}catch{}}
+// First visit: the country decides. The browser language is used only when the country is unknown.
+let v;try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),2500);try{const r=await fetch("/api/locale",{cache:"no-store",signal:ctl.signal});if(r.ok){const j=await r.json();if(valid(j.language))v=j.language}}finally{clearTimeout(timer)}}catch{}
+if(!v)v=(navigator.languages||[navigator.language]).map(x=>String(x).toLowerCase()).find(x=>/^(es|en)(-|$)/.test(x))?.slice(0,2);
 v=v||"es";write("sessionStorage","cps_language_session",v);if(v!==lang)location.replace(target(v));
 }resolve();
 })();

@@ -9,10 +9,11 @@
   <div id="cuentas">
    <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
    <div id="transfer-pending">
-    <strong>Estamos habilitando la cuenta.</strong>
-    <p>Todavía no recibimos donaciones. Cuando esté lista, podrás donar aquí desde el Perú o el extranjero.</p>
+    <strong>Estamos habilitando dos cuentas: soles y dólares.</strong>
+    <p>Todavía no recibimos donaciones. Cuando estén listas, podrás donar aquí desde el Perú o el extranjero.</p>
    </div>
    <div id="transfer-account" hidden>
+    <fieldset id="account-choice" class="currency" hidden><legend>¿En qué moneda vas a transferir?</legend><label><input type="radio" name="currency" value="PEN"><span>Soles</span></label><label><input type="radio" name="currency" value="USD"><span>Dólares</span></label></fieldset>
     <dl>
      <div><dt>Titular</dt><dd id="account-holder"></dd></div>
      <div><dt>Banco</dt><dd id="account-bank"></dd></div>

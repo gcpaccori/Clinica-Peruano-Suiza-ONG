@@ -381,13 +381,15 @@ header{position:sticky;top:0;z-index:50;background:white}
 .gift fieldset{border:0;margin:0;padding:0;min-width:0}
 .gift legend{padding:0;margin-bottom:14px;font-size:20px;color:var(--soft)}
 .gift-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gift-options label{position:relative}
+:is(.gift-options,.currency) label{position:relative}
 .gift-options label:last-child{grid-column:span 2}
-.gift-options input{position:absolute;opacity:0;pointer-events:none}
-.gift-options span{display:grid;place-items:center;min-height:66px;border-radius:20px;background:var(--sky-tint);font:400 22px/1 var(--display);cursor:pointer;transition:background .15s,scale .2s}
-.gift-options label:hover span{background:#d0e6ff}
-.gift-options input:checked+span{background:var(--sun);scale:1.04}
-.gift-options input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+:is(.gift-options,.currency) input{position:absolute;opacity:0;pointer-events:none}
+:is(.gift-options,.currency) span{display:grid;place-items:center;min-height:66px;border-radius:20px;background:var(--sky-tint);font:400 22px/1 var(--display);cursor:pointer;transition:background .15s,scale .2s}
+:is(.gift-options,.currency) label:hover span{background:#d0e6ff}
+:is(.gift-options,.currency) input:checked+span{background:var(--sun);scale:1.04}
+:is(.gift-options,.currency) input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.currency{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;margin:0 0 14px;padding:0;min-width:0}
+.currency legend{padding:0;margin-bottom:12px;font-weight:650}
 .gift-other{display:grid;gap:7px;margin-top:16px;font-weight:650}
 .gift .btn{width:100%;margin-top:18px}
 .gift-summary{font-weight:700;font-size:20px;margin-bottom:14px}

@@ -9,10 +9,11 @@
   <div id="cuentas">
    <p id="gift-summary" class="gift-summary" aria-live="polite"></p>
    <div id="transfer-pending">
-    <strong>We are setting up the account.</strong>
-    <p>We are not accepting donations yet. Once it is ready, you will be able to give here, from Peru or abroad.</p>
+    <strong>We are setting up two accounts: soles and US dollars.</strong>
+    <p>We are not accepting donations yet. Once they are ready, you will be able to give here, from Peru or abroad.</p>
    </div>
    <div id="transfer-account" hidden>
+    <fieldset id="account-choice" class="currency" hidden><legend>Which currency will you send?</legend><label><input type="radio" name="currency" value="PEN"><span>Soles</span></label><label><input type="radio" name="currency" value="USD"><span>US dollars</span></label></fieldset>
     <dl>
      <div><dt>Account holder</dt><dd id="account-holder"></dd></div>
      <div><dt>Bank</dt><dd id="account-bank"></dd></div>
