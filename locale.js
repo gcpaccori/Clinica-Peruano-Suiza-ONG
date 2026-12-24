@@ -9,11 +9,12 @@ const params=new URLSearchParams(location.search);
 const target=v=>{const p=new URLSearchParams(location.search);p.set("lang",v);const base=document.body.dataset.route||"home";const path=base==="home"?(v==="en"?"en.html":""):(base+(v==="en"?"-en":"")+".html");return "/"+path+"?"+p.toString()+location.hash};
 const consentKey="cps_consent_v2";
 for(const k of ["cps_lang","cps_cookie_choice"])if(cookie(k)!==undefined)set(k,"",0);
+let chosen=false; // a manual choice cancels the automatic one, even while it is loading
 const language=document.getElementById("language-menu");
 if(language){
  for(const a of language.querySelectorAll("[data-language]")){
  const v=a.dataset.language;a.href=target(v);
- a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();write("localStorage","cps_language_preference",v);write("sessionStorage","cps_language_session",v);language.open=false;if(v!==lang)location.assign(target(v));});
+ a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();chosen=true;write("localStorage","cps_language_preference",v);write("sessionStorage","cps_language_session",v);language.open=false;if(v!==lang)location.assign(target(v));});
  }
  document.addEventListener("click",e=>{if(!language.contains(e.target))language.open=false;});
  language.addEventListener("keydown",e=>{if(e.key==="Escape"){language.open=false;language.querySelector("summary").focus();}});
@@ -34,6 +35,7 @@ const saved=read("localStorage","cps_language_preference")||read("sessionStorage
 // First visit: the country decides. The browser language is used only when the country is unknown.
 let v;try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),2500);try{const r=await fetch("/api/locale",{cache:"no-store",signal:ctl.signal});if(r.ok){const j=await r.json();if(valid(j.language))v=j.language}}finally{clearTimeout(timer)}}catch{}
 if(!v)v=(navigator.languages||[navigator.language]).map(x=>String(x).toLowerCase()).find(x=>/^(es|en)(-|$)/.test(x))?.slice(0,2);
+if(chosen)return;
 v=v||"es";write("sessionStorage","cps_language_session",v);if(v!==lang)location.replace(target(v));
 }resolve();
 })();
