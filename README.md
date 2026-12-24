@@ -6,8 +6,10 @@ Web institucional bilingüe para revisión. No procesa pagos ni guarda datos per
 
 Sitio estático, sin compilación. Cada página existe en español (`pagina.html`) y en inglés (`pagina-en.html`); el inicio es `index.html` y `en.html`. Vercel publica `main`.
 
-- `pages.css`: diseño común de las páginas interiores. Se carga al final.
-- `studio.css`, `journey.css`, `goals.css`, `transfer.css`: portada, movimiento, ODS y donación.
+- `site.css`: todo el diseño. Los colores están al inicio y cada página toma el suyo según `data-route`.
+- `kites.js`: las cometas de Inicio, Donar y otras portadas. En Donar, el monto elegido decide cuántas vuelan.
+- `site.js`: menú, fotos de respaldo, pausa de animaciones y datos que aparecen al verificarse.
+- `manta.svg` y `cola.svg`: franja del pie y colas de las tarjetas.
 - `locale.js` y `api/locale.js`: idioma y cookies.
 
 Para verlo en local: `python3 -m http.server` y abrir `http://localhost:8000`.
@@ -16,7 +18,7 @@ Para verlo en local: `python3 -m http.server` y abrir `http://localhost:8000`.
 
 1. **Cuenta para donaciones:** completar `donation-config.js` y poner `verified: true`. Aparecen el titular, el banco y el CCI. `international` (SWIFT y cuenta) habilita los datos para donar desde el extranjero y `cardUrl`, el pago con tarjeta en la página de un procesador.
 2. **Contacto:** completar `contact-config.js` y poner `verified: true`. Aparecen los canales y el formulario, que abre el correo del visitante. Con `whatsapp` aparece también un enlace en el pie de todas las páginas.
-3. **Logo y fotos:** el logo lo prepara marketing. Las fotos deben ser reales.
+3. **Logo y fotos:** el logo lo prepara marketing. Las fotos actuales de niñas y niños son de Wikimedia Commons, con licencia y autor en Transparencia; no muestran beneficiarios. Reemplazarlas por fotos propias con autorización de las familias.
 4. **Datos legales:** completar `legal-config.js` y poner `verified: true`. Los datos aparecen en Nosotros y Libro de Reclamaciones. Los directivos se editan en Nosotros.
 5. **Libro de Reclamaciones:** habilitar la recepción según `CUMPLIMIENTO-PE.md`. Hoy la hoja es una vista previa.
 6. **Buscadores:** quitar `noindex,nofollow` de cada página al aprobar el lanzamiento.
